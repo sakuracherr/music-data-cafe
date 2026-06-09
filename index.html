@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>沐川的数据小馆</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#home">沐川的数据小馆</a>
+      <nav class="nav" aria-label="页面导航">
+        <a href="#about">介绍</a>
+        <a href="#data">歌单</a>
+        <a href="#player">播放器</a>
+        <a href="#surprise">彩蛋</a>
+      </nav>
+      <button class="icon-button" id="themeToggle" type="button" aria-label="切换主题" title="切换主题">☾</button>
+    </header>
+
+    <main id="home">
+      <section class="hero" id="about">
+        <div class="hero-copy">
+          <p class="kicker">Personal Data Cafe</p>
+          <h1 id="nickname">沐川</h1>
+          <p class="meta" id="profileMeta">智能感知工程 / 2023级</p>
+          <div class="intro-list" id="introList"></div>
+        </div>
+        <button class="portrait-wrap" id="portraitButton" type="button" aria-label="点击照片触发彩蛋">
+          <img id="portrait" alt="代表沐川的图片">
+          <span id="moodBubble">点我一下</span>
+        </button>
+      </section>
+
+      <section class="profile-strip" aria-label="个人档案">
+        <div>
+          <span class="strip-label">专业</span>
+          <strong>智能感知工程</strong>
+        </div>
+        <div>
+          <span class="strip-label">年级</span>
+          <strong>2023级</strong>
+        </div>
+        <div>
+          <span class="strip-label">关键词</span>
+          <strong>理想主义 / 古风 / 流行</strong>
+        </div>
+        <div>
+          <span class="strip-label">听歌气质</span>
+          <strong>安静循环派</strong>
+        </div>
+      </section>
+
+      <section class="section" id="data">
+        <div class="section-heading">
+          <p class="kicker">真实歌单数据</p>
+          <h2 id="chartTitle">我的歌单偏好 Top 10</h2>
+          <p id="chartNote">用 1-10 分记录近期最常回听、最有记忆点的歌单偏好。</p>
+        </div>
+        <div class="stats-grid" aria-label="歌单统计">
+          <article class="stat-card">
+            <span>最高评分</span>
+            <strong id="topScore">10分</strong>
+            <p id="topSong">BABY I'M SORRY</p>
+          </article>
+          <article class="stat-card">
+            <span>平均偏好</span>
+            <strong id="averageScore">9.26分</strong>
+            <p>整体偏爱强度</p>
+          </article>
+          <article class="stat-card">
+            <span>音乐气质</span>
+            <strong>古风 + 流行</strong>
+            <p>安静循环派</p>
+          </article>
+        </div>
+        <div class="tag-wall" aria-label="音乐人格标签">
+          <span>古风</span>
+          <span>流行</span>
+          <span>韩语</span>
+          <span>配乐</span>
+          <span>DDL 自救</span>
+          <span>安静循环</span>
+          <span>理想主义</span>
+          <span>耳机营业中</span>
+        </div>
+        <div class="music-grid">
+          <div class="chart-shell">
+            <div class="chart-caption">
+              <span>偏好评分</span>
+              <span>点击任意歌曲同步播放器</span>
+            </div>
+            <div class="bar-chart" id="barChart" aria-label="歌单偏好评分柱状图"></div>
+            <aside class="track-detail" id="trackDetail" aria-label="当前歌曲详情">
+              <span id="detailRank">#01</span>
+              <div>
+                <strong id="detailTitle">BABY I'M SORRY</strong>
+                <p id="detailNote">高分循环曲，适合把耳机音量调高一点。</p>
+              </div>
+            </aside>
+          </div>
+
+          <section class="player-card" id="player" aria-label="虚拟音乐播放器">
+            <div class="player-topline">
+              <p class="kicker">Virtual Player</p>
+              <span id="playerRank">#01</span>
+            </div>
+            <div class="player-disc" aria-hidden="true">
+              <span></span>
+            </div>
+            <div class="now-playing">
+              <h2 id="playerTitle">BABY I'M SORRY</h2>
+              <p id="playerArtist">MYNAME</p>
+            </div>
+            <div class="player-score">
+              <span>偏好评分</span>
+              <strong id="playerScore">10分</strong>
+            </div>
+            <div class="waveform" id="waveform" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="progress-wrap">
+              <span id="elapsedTime">0:00</span>
+              <div class="progress-track" aria-label="虚拟播放进度">
+                <div class="progress-fill" id="progressFill"></div>
+              </div>
+              <span>3:30</span>
+            </div>
+            <div class="player-controls">
+              <button class="control-button" id="prevTrack" type="button" aria-label="上一首">‹</button>
+              <button class="play-button" id="playToggle" type="button" aria-label="播放或暂停">▶</button>
+              <button class="control-button" id="nextTrack" type="button" aria-label="下一首">›</button>
+            </div>
+            <label class="energy-control" for="energySlider">
+              <span>听歌能量</span>
+              <strong id="energyLabel">平衡循环</strong>
+              <input id="energySlider" type="range" min="1" max="3" step="1" value="2">
+            </label>
+            <p class="player-note">虚拟播放：不加载音频文件，只模拟状态、进度和节奏。</p>
+          </section>
+        </div>
+      </section>
+
+      <section class="section surprise" id="surprise">
+        <div>
+          <p class="kicker">交互彩蛋</p>
+          <h2>今日状态抽签</h2>
+          <p id="surpriseText">点一下，抽取一张今日听歌状态。</p>
+        </div>
+        <button class="primary-button" id="surpriseButton" type="button">抽一张今日状态</button>
+      </section>
+
+      <section class="section process-section" id="process">
+        <div class="section-heading">
+          <p class="kicker">Music Cafe Route</p>
+          <h2>在小馆里听见我的一天</h2>
+          <p>从一张照片进门，到歌单、播放器、滑杆和彩蛋，把个人偏好拆成可以点击和滑动的小线索。</p>
+        </div>
+        <div class="timeline" aria-label="音乐小馆浏览动线">
+          <article>
+            <span>01</span>
+            <h3>进门看照片</h3>
+            <p>横向相框保留完整画面，点击照片会弹出一句当前听歌状态。</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>翻看歌单</h3>
+            <p>Top 10 评分来自真实偏好，柱状图越长，说明越容易被我单曲循环。</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>切换播放</h3>
+            <p>点击任意歌曲，播放器会同步切换，唱片、波形和进度一起响应。</p>
+          </article>
+          <article>
+            <span>04</span>
+            <h3>调节能量</h3>
+            <p>滑动听歌能量，观察波形强弱变化，再抽一张今日状态收尾。</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+    <script src="site-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
